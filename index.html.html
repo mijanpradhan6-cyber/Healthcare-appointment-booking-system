@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Healthcare Appointment Booking System</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #090d16 0%, #0f172a 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 30px 15px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #1e293b;
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid #334155;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: #94a3b8;
+      font-size: 0.92rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-card span {
+      display: block;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    .stat-card strong {
+      font-size: 1.4rem;
+      color: #38bdf8;
+    }
+
+    .form-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+
+    .form-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 14px;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    input, select, button {
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      font-size: 0.95rem;
+      width: 100%;
+    }
+
+    input, select {
+      background: #1e293b;
+      color: #f8fafc;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: #38bdf8;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .book-btn {
+      flex: 2;
+      min-width: 180px;
+      background: #22c55e;
+      color: #052e16;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .book-btn:hover {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .demo-btn {
+      flex: 1;
+      min-width: 140px;
+      background: #334155;
+      color: #e2e8f0;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+
+    .demo-btn:hover {
+      background: #475569;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .toolbar h2 {
+      font-size: 1.15rem;
+      color: #f1f5f9;
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filters input, .filters select {
+      width: auto;
+      min-width: 170px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      background: #0f172a;
+    }
+
+    .clear-btn {
+      width: auto;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      cursor: pointer;
+    }
+
+    .clear-btn:hover {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    .appointments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .appt-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-left: 4px solid #22c55e;
+      border-radius: 10px;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .appt-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .patient-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #f8fafc;
+    }
+
+    .status-pill {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .appt-meta {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .cancel-btn {
+      width: auto;
+      background: #ef4444;
+      color: #ffffff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cancel-btn:hover {
+      background: #dc2626;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      background: #0f172a;
+      border: 1px dashed #334155;
+      border-radius: 10px;
+      color: #94a3b8;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .appt-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="badge-top">CareConnect Clinic Portal</div>
+      <h1>Healthcare Appointment Booking</h1>
+      <p class="subtitle">Book doctor appointments, filter by specialist, and manage patient schedules</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span>Total Appointments</span>
+        <strong id="total-count">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Specialists Available</span>
+        <strong>4</strong>
+      </div>
+      <div class="stat-card">
+        <span>Showing Results</span>
+        <strong id="visible-count">0</strong>
+      </div>
+    </div>
+
+    <div class="form-box">
+      <div class="form-title">Book a New Appointment</div>
+      <form id="appointment-form">
+        <div class="grid-2">
+          <input type="text" id="patient-name" placeholder="Patient Full Name" required />
+          <input type="tel" id="patient-phone" placeholder="Phone Number (e.g. 9876543210)" required />
+        </div>
+
+        <select id="department" required>
+          <option value="">Select Specialist / Department</option>
+          <option value="General Physician - Dr. A. Sharma">General Physician - Dr. A. Sharma</option>
+          <option value="Dental Care - Dr. R. Verma">Dental Care - Dr. R. Verma</option>
+          <option value="Orthopedics - Dr. K. Nair">Orthopedics - Dr. K. Nair</option>
+          <option value="Pediatrics - Dr. S. Joshi">Pediatrics - Dr. S. Joshi</option>
+        </select>
+
+        <div class="grid-2">
+          <input type="date" id="appt-date" required />
+          <select id="appt-time" required>
+            <option value="">Select Time Slot</option>
+            <option value="09:30 AM">09:30 AM</option>
+            <option value="11:00 AM">11:00 AM</option>
+            <option value="02:00 PM">02:00 PM</option>
+            <option value="05:00 PM">05:00 PM</option>
+          </select>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="book-btn">Confirm Appointment</button>
+          <button type="button" class="demo-btn" id="load-demo-btn">Load Sample Data</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="toolbar">
+      <h2>Scheduled Appointments</h2>
+      <div class="filters">
+        <input type="text" id="search-input" placeholder="Search patient or phone..." />
+        <select id="filter-dept">
+          <option value="ALL">All Departments</option>
+          <option value="General Physician - Dr. A. Sharma">General Physician</option>
+          <option value="Dental Care - Dr. R. Verma">Dental Care</option>
+          <option value="Orthopedics - Dr. K. Nair">Orthopedics</option>
+          <option value="Pediatrics - Dr. S. Joshi">Pediatrics</option>
+        </select>
+        <button type="button" class="clear-btn" id="clear-all-btn">Clear All</button>
+      </div>
+    </div>
+
+    <div class="appointments-list" id="appointments-list"></div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'careconnectAppointmentsV1';
+
+      const form = document.getElementById('appointment-form');
+      const nameInput = document.getElementById('patient-name');
+      const phoneInput = document.getElementById('patient-phone');
+      const deptInput = document.getElementById('department');
+      const dateInput = document.getElementById('appt-date');
+      const timeInput = document.getElementById('appt-time');
+
+      const searchInput = document.getElementById('search-input');
+      const filterDept = document.getElementById('filter-dept');
+      const loadDemoBtn = document.getElementById('load-demo-btn');
+      const clearAllBtn = document.getElementById('clear-all-btn');
+
+      const listEl = document.getElementById('appointments-list');
+      const totalCountEl = document.getElementById('total-count');
+      const visibleCountEl = document.getElementById('visible-count');
+
+      let appointments = [];
+      try {
+        appointments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        if (!Array.isArray(appointments)) appointments = [];
+      } catch (err) {
+        appointments = [];
+      }
+
+      function saveStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appointments));
+        } catch (err) {}
+      }
+
+      function renderAppointments() {
+        const query = searchInput.value.trim().toLowerCase();
+        const selectedDept = filterDept.value;
+
+        const filtered = appointments.filter((item) => {
+          const matchesDept = selectedDept === 'ALL' || item.department === selectedDept;
+          const matchesQuery =
+            !query ||
+            item.patientName.toLowerCase().includes(query) ||
+            item.phone.toLowerCase().includes(query) ||
+            item.department.toLowerCase().includes(query);
+          return matchesDept && matchesQuery;
+        });
+
+        totalCountEl.textContent = appointments.length;
+        visibleCountEl.textContent = filtered.length;
+
+        listEl.innerHTML = '';
+
+        if (filtered.length === 0) {
+          const emptyDiv = document.createElement('div');
+          emptyDiv.className = 'empty-state';
+          emptyDiv.textContent =
+            appointments.length === 0
+              ? 'No appointments scheduled yet. Book one above or click "Load Sample Data".'
+              : 'No matching appointments found for your current filter.';
+          listEl.appendChild(emptyDiv);
+          return;
+        }
+
+        filtered.forEach((appt) => {
+          const card = document.createElement('div');
+          card.className = 'appt-card';
+
+          const left = document.createElement('div');
+
+          const topRow = document.createElement('div');
+          topRow.className = 'appt-top';
+
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'patient-name';
+          nameSpan.textContent = appt.patientName;
+
+          const pill = document.createElement('span');
+          pill.className = 'status-pill';
+          pill.textContent = 'Confirmed';
+
+          topRow.appendChild(nameSpan);
+          topRow.appendChild(pill);
+
+          const meta = document.createElement('div');
+          meta.className = 'appt-meta';
+          meta.textContent = Specialist: ${appt.department} | Date: ${appt.date} | Time: ${appt.time} | Phone: ${appt.phone};
+
+          left.appendChild(topRow);
+          left.appendChild(meta);
+
+          const cancelBtn = document.createElement('button');
+          cancelBtn.type = 'button';
+          cancelBtn.className = 'cancel-btn';
+          cancelBtn.textContent = 'Cancel';
+          cancelBtn.addEventListener('click', function () {
+            appointments = appointments.filter((entry) => entry.id !== appt.id);
+            saveStorage();
+            renderAppointments();
+          });
+
+          card.appendChild(left);
+          card.appendChild(cancelBtn);
+          listEl.appendChild(card);
+        });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const patientName = nameInput.value.trim();
+        const phone = phoneInput.value.trim();
+        const department = deptInput.value;
+        const date = dateInput.value;
+        const time = timeInput.value;
+
+        if (!patientName || !phone || !department || !date || !time) return;
+
+        appointments.unshift({
+          id: Date.now() + Math.random(),
+          patientName,
+          phone,
+          department,
+          date,
+          time
+        });
+
+        saveStorage();
+        form.reset();
+        renderAppointments();
+      });
+
+      loadDemoBtn.addEventListener('click', function () {
+        const samples = [
+          {
+            id: Date.now() + 1,
+            patientName: 'Ananya Deshmukh',
+            phone: '9822011223',
+            department: 'Dental Care - Dr. R. Verma',
+            date: '2026-12-20',
+            time: '11:00 AM'
+          },
+          {
+            id: Date.now() + 2,
+            patientName: 'Rohan Kulkarni',
+            phone: '9765432109',
+            department: 'General Physician - Dr. A. Sharma',
+            date: '2026-12-21',
+            time: '09:30 AM'
+          }
+        ];
+
+        appointments = [...samples, ...appointments];
+        saveStorage();
+        renderAppointments();
+      });
+
+      clearAllBtn.addEventListener('click', function () {
+        appointments = [];
+        saveStorage();
+        renderAppointments();
+      });
+
+      searchInput.addEventListener('input', renderAppointments);
+      filterDept.addEventListener('change', renderAppointments);
+
+      renderAppointments();
+    })();
+  </script>
+</body>
+</html>
